@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הקופסה חסרת התועלת</title>
+<meta name="claude:search" content="A Hebrew useless box toy. Flip any of four switches on a red lacquer box and a chubby, cynical panda pops out to switch it off again with tea, kung fu, a dragon puppet, a giant stamp or a gong. Illustrated Chinese-style scene with a big moon and mountains. Also known as a useless machine or leave-me-alone box.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;600&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#ffc33d,#0a3a3e);--moon:light-dark(#ffe39a,#f5e3b0);--m1:light-dark(#f9a92f,#12545a);--m2:light-dark(#ec8526,#0c464b);
+--floor:light-dark(#7a1220,#041f24);--ink:light-dark(#3b0a10,#fff0cf);--cloud:light-dark(#fff3cf,#1d6b70);--accent:#1fa37a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.45 Rubik,Arial,sans-serif;overflow-x:clip}
+main{min-height:100%;display:flex;flex-direction:column;overflow:clip;position:relative}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 16px 8px}
+h1{font:400 clamp(27px,5vw,44px)/1.05 "Suez One",Rubik,serif;margin:0}
+.seal{flex:none;width:54px;height:54px;border-radius:7px;background:#c4182b;color:#fff3d6;font:900 21px/1.08 "Noto Serif TC",serif;display:grid;place-content:center;text-align:center;transform:rotate(-5deg)}
+#say{position:relative;z-index:3;align-self:center;margin:4px 16px 0;width:min(560px,calc(100% - 32px));min-height:66px;display:grid;place-content:center;text-align:center;background:#fffaf0;color:#2b0d10;border-radius:18px;padding:9px 20px;font-size:17px;font-weight:600;text-wrap:balance}
+#say::after{content:"";position:absolute;top:100%;left:calc(50% - 11px);border:11px solid transparent;border-top-color:#fffaf0;border-bottom:0}
+#stage{flex:1 1 0;min-height:350px;width:100%;overflow:visible;display:block;position:relative;z-index:1;margin-top:6px}
+footer{position:relative;z-index:2;color:#fff0cf;padding:8px 16px 18px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center}
+footer p{margin:0}
+footer b{font:400 25px/1 "Suez One",serif;color:#ffd257;margin-inline-start:5px;vertical-align:-2px}
+footer .q{flex-basis:100%;text-align:center;font-size:14px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:0;cursor:pointer;background:#ffd257;color:#3b0a10}
+button+button{background:none;color:#fff0cf;box-shadow:inset 0 0 0 2px #fff0cf}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sw{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.sw .ring{opacity:0}.sw:focus-visible .ring{opacity:1}
+.sw text{font:400 27px "Suez One",serif;fill:#ffe08a;text-anchor:middle}
+.pop{font:400 46px "Suez One",serif;fill:#fff;stroke:#3b0a10;stroke-width:9px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.cn{font-family:"Noto Serif TC",serif;font-weight:900;text-anchor:middle}
+#front,#props,#fx{pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+<header><h1>הקופסה חסרת התועלת</h1><div class="seal" lang="zh-Hant" role="img" aria-label="תועלתו של חסר התועלת, בסינית">無用<br>之用</div></header>
+<div id="say" role="status" aria-live="polite">ארבעה מתגים. אפס סיבות. בבקשה, רק לא ללחוץ.</div>
+
+<svg id="stage" viewBox="80 30 640 690" direction="ltr" aria-label="קופסת לכה אדומה עם ארבעה מתגים ופנדה בפנים">
+<defs>
+ <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#df2b36"/><stop offset="1" stop-color="#a81226"/></linearGradient>
+ <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe28a"/><stop offset="1" stop-color="#dc9720"/></linearGradient>
+ <radialGradient id="gFur" cx=".38" cy=".3" r=".8"><stop offset=".55" stop-color="#fffdf7"/><stop offset="1" stop-color="#dcd3c6"/></radialGradient>
+ <radialGradient id="gJade" cx=".35" cy=".3" r=".8"><stop stop-color="#8ff0c6"/><stop offset="1" stop-color="#128061"/></radialGradient>
+ <pattern id="fret" width="24" height="22" patternUnits="userSpaceOnUse" y="440"><path d="M0 18H20V5H7V12H13" fill="none" stroke="#a8641a" stroke-width="2.6"/></pattern>
+ <clipPath id="inBox"><rect x="-400" y="-900" width="1600" height="1560"/></clipPath>
+ <clipPath id="overRim"><rect x="0" y="424" width="800" height="400"/></clipPath>
+ <g id="cloud"><path d="M0 0a24 24 0 0 1 30-32a36 36 0 0 1 66-8a28 28 0 0 1 44 20a20 20 0 0 1 14 20z"/></g>
+ <g id="lantern"><path d="M0-300V-52M0 46V92" stroke="#dc9720" stroke-width="4"/><path d="M-9 92h18l4 34h-26z" fill="#dc9720"/><ellipse rx="54" ry="46" fill="#d3202f"/><ellipse rx="29" ry="46" fill="#ee4a45"/><path d="M0-46V46" stroke="#a81226" stroke-width="3"/><path d="M-24-54h48v13h-48zM-24 41h48v13h-48z" fill="url(#gGold)"/></g>
+</defs>
+
+<circle cx="400" cy="270" r="270" fill="var(--moon)"/>
+<path d="M-1600 700V470Q-1300 330-1000 450T-500 400Q-330 250-190 330T60 440Q180 400 300 470T620 430Q760 290 900 300T1150 420Q1350 290 1600 400T2400 420V700z" fill="var(--m1)"/>
+<path d="M-1600 700V560Q-1200 470-800 560T-250 500Q-90 420 40 520T400 570T760 520Q900 430 1060 520T1600 540T2400 520V700z" fill="var(--m2)"/>
+<g fill="var(--cloud)"><use href="#cloud" x="-190" y="250"/><use href="#cloud" x="820" y="170"/><use href="#cloud" transform="translate(-480 130)scale(1.3)"/><use href="#cloud" transform="translate(1130 320)scale(1.4)"/></g>
+<use href="#lantern" x="-60" y="60"/><use href="#lantern" x="870" y="10"/><use href="#lantern" x="-330" y="10"/><use href="#lantern" x="1120" y="70"/>
+<rect x="-2000" y="640" width="5000" height="2500" fill="var(--floor)"/>
+<path d="M95 690H705L800 722H60z" opacity=".35"/>
+
+<g id="box">
+ <polygon id="lidB" fill="#8a0f20" stroke="url(#gGold)" stroke-width="7" stroke-linejoin="round"/>
+ <polygon points="110,441 690,441 650,395 150,395" fill="#2c0509"/>
+ <g id="gong" transform="translate(585 -500)">
+  <path d="M-55-70V-700M55-70V-700" stroke="#8a4a12" stroke-width="6"/><circle r="98" fill="#b8741a"/><circle r="88" fill="url(#gGold)"/><circle r="55" fill="none" stroke="#b8741a" stroke-width="4"/><circle r="26" fill="#ffe9a8"/>
+ </g>
+ <g clip-path="url(#inBox)"><g id="aura" opacity="0" fill="none" stroke="#1fa37a" stroke-width="7"><circle cx="400" cy="320" r="160"/><circle cx="400" cy="320" r="190" stroke-dasharray="40 26"/></g>
+ <g id="panda">
+  <g fill="#1d1a20"><ellipse cx="345" cy="520" rx="44" ry="33"/><ellipse cx="455" cy="520" rx="44" ry="33"/></g>
+  <g fill="#f3a3a3"><ellipse cx="343" cy="526" rx="19" ry="14"/><ellipse cx="457" cy="526" rx="19" ry="14"/></g>
+  <ellipse cx="400" cy="435" rx="122" ry="94" fill="url(#gFur)"/>
+  <ellipse cx="400" cy="380" rx="112" ry="46" fill="#1d1a20"/>
+  <g><path id="aLb" class="arm"/><path id="aRb" class="arm"/></g>
+  <circle cx="318" cy="214" r="35" fill="#1d1a20"/><circle cx="482" cy="214" r="35" fill="#1d1a20"/>
+  <circle cx="321" cy="219" r="17" fill="#4a3f49"/><circle cx="479" cy="219" r="17" fill="#4a3f49"/>
+  <ellipse cx="400" cy="285" rx="116" ry="95" fill="url(#gFur)"/>
+  <ellipse cx="318" cy="325" rx="21" ry="13" fill="#ffb3ac"/><ellipse cx="482" cy="325" rx="21" ry="13" fill="#ffb3ac"/>
+  <g fill="#1d1a20"><ellipse cx="352" cy="286" rx="29" ry="36" transform="rotate(28 352 286)"/><ellipse cx="448" cy="286" rx="29" ry="36" transform="rotate(-28 448 286)"/></g>
+  <circle cx="357" cy="284" r="15" fill="#fff"/><circle cx="443" cy="284" r="15" fill="#fff"/>
+  <g id="pup"><circle cx="357" cy="284" r="8.5" fill="#1d1a20"/><circle cx="443" cy="284" r="8.5" fill="#1d1a20"/><circle cx="360" cy="281" r="3" fill="#fff"/><circle cx="446" cy="281" r="3" fill="#fff"/></g>
+  <g id="lids" fill="#1d1a20"><rect id="ldL" x="340" y="267" width="34" height="17"/><rect id="ldR" x="426" y="267" width="34" height="17"/></g>
+  <g id="shut" stroke="#cbbfb4" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"><path d="M345 288q12 8 24 0M431 288q12 8 24 0"/></g>
+  <g stroke="#1d1a20" stroke-width="8" stroke-linecap="round"><path id="brL" d="M336 238H372"/><path id="brR" d="M428 238H464"/></g>
+  <path d="M385 311q15-9 30 0q-3 15-15 17q-12-2-15-17z" fill="#1d1a20"/>
+  <path id="mouth" fill="none" stroke="#1d1a20" stroke-width="5" stroke-linecap="round"/>
+  <ellipse id="soot" cx="400" cy="285" rx="116" ry="95" fill="#2a2424" opacity="0"/>
+  <g id="band" opacity="0"><path d="M297 243Q400 192 503 243L508 264Q400 214 292 264z" fill="#d3202f"/><path d="M502 246l58-24-8 26 24 12-70 4z" fill="#a81226"/><circle cx="400" cy="228" r="13" fill="#fff3d6"/></g>
+  <g id="glasses" opacity="0" fill="#bfe9ff55" stroke="#dc9720" stroke-width="6"><circle cx="355" cy="288" r="27"/><circle cx="445" cy="288" r="27"/><path d="M382 285q18-9 36 0" fill="none"/></g>
+ </g></g>
+ <polygon id="lidF" fill="url(#gRed)" stroke="url(#gGold)" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="110" y="440" width="580" height="250" rx="8" fill="url(#gRed)"/>
+ <path d="M110 668H690V682a8 8 0 0 1-8 8H118a8 8 0 0 1-8-8z" fill="#7d0c1c"/>
+ <rect x="110" y="440" width="580" height="24" fill="url(#gGold)"/><rect x="110" y="440" width="580" height="24" fill="url(#fret)"/>
+ <g fill="url(#gGold)"><path d="M110 690v-58q34 24 58 58zM690 690v-58q-34 24-58 58z"/></g>
+ <g id="sws"></g>
+ <g id="front"><path id="aLf" class="arm"/><path id="aRf" class="arm"/><g clip-path="url(#overRim)"><g id="lone"></g></g></g>
+</g>
+
+<g id="props">
+ <g id="cup" opacity="0"><path d="M-30-30H30Q28 18 0 20Q-28 18-30-30z" fill="#fffaf0" stroke="#2f62b5" stroke-width="4"/><path d="M-30-22H30" stroke="#2f62b5" stroke-width="6"/><path d="M-12-2q12 12 24 0" stroke="#2f62b5" stroke-width="4" fill="none"/><path d="M-10-42q-9-12 0-22t0-22M10-42q-9-12 0-22t0-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></g>
+ <g id="sticks" opacity="0" stroke="#7a4416" stroke-width="7" stroke-linecap="round"><path d="M-9-50L-4 74M9-50L4 74"/></g>
+ <g id="mallet" opacity="0"><path d="M0 0L52-52" stroke="#7a4416" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="-60" r="25" fill="#d3202f"/></g>
+ <g id="bao" opacity="0"><path d="M-36 18Q-42-22 0-32Q42-22 36 18Q0 30-36 18z" fill="#fff6e3"/><path d="M0-30q-20 10-22 26M0-30q0 14-3 28M0-30q20 10 21 26" stroke="#d9c4a0" stroke-width="4" fill="none"/><path d="M-10 9h1M10 9h1" stroke="#2b0d10" stroke-width="7" stroke-linecap="round"/></g>
+ <g id="dragon" opacity="0"><path id="dBody" fill="none" stroke="#128061" stroke-width="52"/><path id="dBel" fill="none" stroke="#ffd257" stroke-width="16" stroke-dasharray="7 11"/>
+  <g id="dHead"><path d="M-34-40q-34-26-24-62q12 28 44 36zM34-40q34-26 24-62q-12 28-44 36z" fill="url(#gGold)"/><path d="M-62-4l-32-20 6 26-22 8 28 12-10 22 36-14zM62-4l32-20-6 26 22 8-28 12 10 22-36-14z" fill="#d3202f"/><ellipse rx="66" ry="50" fill="url(#gJade)"/><circle cx="-26" cy="-24" r="19" fill="#fff"/><circle cx="26" cy="-24" r="19" fill="#fff"/><circle cx="-21" cy="-19" r="8"/><circle cx="21" cy="-19" r="8"/><path d="M-46 13Q0 32 46 13Q36 50 0 52Q-36 50-46 13z" fill="#7d0c1c"/><path d="M-34 18l8 14 8-10zM34 18l-8 14-8-10z" fill="#fff"/><path d="M-9 3h1M9 3h1" stroke="#0b5742" stroke-width="8" stroke-linecap="round"/></g></g>
+ <g id="crack" opacity="0"><path d="M0-160V60" stroke="#7a4416" stroke-width="4"/><g id="crk"></g></g>
+ <g id="stamp" opacity="0"><path d="M-22-190q22-34 44 0l-6 74h-32z" fill="url(#gJade)"/><rect x="-54" y="-120" width="108" height="112" rx="8" fill="url(#gJade)"/><rect x="-54" y="-12" width="108" height="14" fill="#d3202f"/><text class="cn" y="-46" font-size="50" fill="#0b5742">關</text></g>
+</g>
+<g id="fx"></g>
+</svg>
+
+<footer>
+<p>הדלקות<b id="n">0</b></p><p>תועלת שהופקה<b>0</b></p><p>דרגה<b id="rank"></b></p>
+<button id="all">להדליק את כולם</button><button id="mute" aria-pressed="false">השתקה</button>
+<p class="q">ג׳ואנג דזה באמת כתב: כולם מכירים את תועלתו של המועיל, ואיש אינו מכיר את תועלתו של חסר התועלת.</p>
+</footer>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const X=[200,333,467,600], NAMES=['תה','קונג פו','דרקון','פקידות'];
+
+/* ---------- switches ---------- */
+$('sws').innerHTML=X.map((x,i)=>`<g class="sw" id="sw${i}" role="switch" tabindex="0" aria-checked="false" aria-label="${NAMES[i]}">
+<rect x="${x-64}" y="472" width="128" height="192" fill="transparent"/><rect class="ring" x="${x-60}" y="500" width="120" height="160" rx="16" fill="none" stroke="#fff" stroke-width="5"/>
+<circle cx="${x}" cy="563" r="50" fill="#7d0c1c"/><circle cx="${x}" cy="560" r="48" fill="url(#gGold)"/><circle cx="${x}" cy="560" r="39" fill="none" stroke="#a8641a" stroke-width="2.5"/>
+<text class="cn mark" x="${x+22}" y="592" style="font:900 30px 'Noto Serif TC',serif;fill:#c4182b;opacity:0">關</text>
+<rect x="${x-10}" y="535" width="20" height="50" rx="10" fill="#3b0a10"/><path class="stem" stroke="#fff3d6" stroke-width="13" stroke-linecap="round"/><circle class="knob" r="19" fill="url(#gJade)"/>
+<text x="${x}" y="646">${NAMES[i]}</text></g>`).join('');
+$('crk').innerHTML=[-130,-95,-60,-25,10,45].map((y,k)=>`<rect x="${k%2?2:-24}" y="${y}" width="22" height="42" rx="5" fill="#d3202f" stroke="#ffd257" stroke-width="4"/>`).join('');
+for(const e of document.querySelectorAll('.arm')){e.setAttribute('fill','none');e.setAttribute('stroke','#1d1a20');e.setAttribute('stroke-width',48);e.setAttribute('stroke-linecap','round')}
+
+/* ---------- state + drawing ---------- */
+const REST={lx:318,ly:446,rx:482,ry:446};
+const HOME={py:265,rot:0,air:0,lid:0,...REST,eye:.5,look:0,lookY:0,brow:0,lone:0,loneX:400};
+const s={...HOME,shake:0,v0:0,v1:0,v2:0,v3:0,gongY:-500,dx:400,dy:560,cx:0,cy:0};
+let mood='flat';
+const MOUTH={flat:'M386 341H414',smirk:'M384 340q18 10 32-5',o:'M393 343a7 8 0 1 0 14 0a7 8 0 1 0-14 0',smile:'M380 335q20 22 40 0',sad:'M384 346q16-12 32 0'};
+const mix=(a,b,t)=>a+(b-a)*t, tr=(id,v)=>$(id).setAttribute('transform',v);
+const swEl=X.map((_,i)=>$('sw'+i)), stem=swEl.map(e=>e.querySelector('.stem')), knob=swEl.map(e=>e.querySelector('.knob'));
+function draw(){
+  const t=s.lid, fy=mix(440,262,t), a=mix(110,142,t), pts=`${a},${fy} ${800-a},${fy} 650,395 150,395`;
+  $('lidB').setAttribute('points',pts);$('lidF').setAttribute('points',pts);
+  $('lidF').style.display=fy>394?'':'none';$('lidB').style.display=fy>394?'none':'';
+  tr('box',`translate(${s.shake} 0)`);
+  tr('panda',`translate(0 ${s.py}) rotate(${s.rot} 400 350)`);tr('aura',`translate(0 ${s.py})`);
+  const out=s.py<40&&!s.air;
+  for(const [k,sx,hx,hy,d] of [['L',338,s.lx,s.ly,-1],['R',462,s.rx,s.ry,1]]){
+    const path=(oy,h)=>`M${sx} ${385+oy}Q${(sx+hx)/2+d*34} ${(385+oy+h)/2-12} ${hx} ${h}`;
+    $('a'+k+'f').setAttribute('d',out?path(s.py,hy):'');
+    $('a'+k+'b').setAttribute('d',out?'':path(0,hy));
+  }
+  const oy=out?0:s.py;
+  tr('cup',`translate(${s.lx-4} ${s.ly+oy-26})`);tr('sticks',`translate(${s.rx} ${s.ry+oy})`);tr('mallet',`translate(${s.rx} ${s.ry+oy})`);
+  $('lone').innerHTML=s.lone?`<path d="M${s.loneX} 400V${mix(390,585,s.lone)}" stroke="#1d1a20" stroke-width="48" stroke-linecap="round"/>`:'';
+  tr('pup',`translate(${s.look*5} ${s.lookY*5})`);
+  for(const l of ['ldL','ldR'])$(l).setAttribute('height',34*s.eye);
+  $('shut').setAttribute('opacity',s.eye>.93?1:0);
+  $('brL').setAttribute('transform',`rotate(${s.brow*20} 354 238)`);$('brR').setAttribute('transform',`rotate(${-s.brow*20} 446 238)`);
+  $('mouth').setAttribute('d',MOUTH[mood]);
+  X.forEach((x,i)=>{const y=mix(592,528,s['v'+i]);stem[i].setAttribute('d',`M${x} 560V${y}`);knob[i].setAttribute('cx',x);knob[i].setAttribute('cy',y)});
+  tr('gong',`translate(585 ${s.gongY})`);tr('dHead',`translate(${s.dx} ${s.dy})`);
+  const db=`M400 441C400 ${s.dy-190} ${s.dx} ${s.dy-190} ${s.dx} ${s.dy-20}`;$('dBody').setAttribute('d',db);$('dBel').setAttribute('d',db);
+}
+const E={io:t=>t<.5?2*t*t:1-2*(1-t)*(1-t),out:t=>1-(1-t)**3,in:t=>t*t*t,back:t=>1+2.7*(t-1)**3+1.7*(t-1)**2};
+function to(goal,ms=300,ease='io'){
+  if(calm)ms=Math.min(ms,1);
+  const from={},t0=performance.now();for(const k in goal)from[k]=s[k];
+  return new Promise(done=>{const f=()=>{const p=Math.min(1,(performance.now()-t0)/ms);
+    for(const k in goal)s[k]=mix(from[k],goal[k],E[ease](p));draw();
+    p<1?(document.hidden?setTimeout(f,30):requestAnimationFrame(f)):done()};f()});
+}
+const show=(id,o=1)=>$(id).setAttribute('opacity',o);
+const face=m=>{mood=m;draw()};
+async function shake(n=8,amp=9){if(calm)return;for(let i=0;i<n;i++)await to({shake:(i%2?1:-1)*amp*(1-i/n)},45);await to({shake:0},40)}
+function add(html){const g=document.createElementNS(NS,'g');g.innerHTML=html;$('fx').append(g);return g}
+function pop(x,y,txt){const g=add(`<text class="pop" x="${x}" y="${y}" direction="rtl">${txt}</text>`);g.style.transformOrigin=`${x}px ${y}px`;
+  if(!calm)g.animate([{transform:'scale(.2) rotate(-14deg)'},{transform:'scale(1.25) rotate(5deg)',offset:.25},{transform:'scale(1)',offset:.4},{transform:'translateY(-26px)',opacity:0}],1100);setTimeout(()=>g.remove(),1060)}
+function puff(x,y,cols,n=9,d=70){if(calm)return;for(let i=0;i<n;i++){const a=i/n*6.28+Math.random(),r=d*(.5+Math.random()*.6);
+  const g=add(`<circle cx="${x}" cy="${y}" r="${9+Math.random()*13}" fill="${cols[i%cols.length]}"/>`);
+  g.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-20}px)`,opacity:0}],{duration:650,easing:'ease-out'});setTimeout(()=>g.remove(),630)}}
+function ring(x,y){const g=add(`<circle cx="${x}" cy="${y}" r="100" fill="none" stroke="#fff3d6" stroke-width="9"/>`);g.style.transformOrigin=`${x}px ${y}px`;
+  if(!calm)g.animate([{transform:'scale(.9)',opacity:1},{transform:'scale(6)',opacity:0}],1000);setTimeout(()=>g.remove(),calm?300:980)}
+
+/* ---------- sound ---------- */
+let ac,muted=false;
+function tone(f,d=.2,type='sine',vol=.18,slide=0,at=0){if(!ac||muted)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function noise(d=.25,vol=.3){if(!ac||muted)return;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);
+  for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length)**2;const n=ac.createBufferSource(),g=ac.createGain();g.gain.value=vol;n.buffer=b;n.connect(g).connect(ac.destination);n.start()}
+const wake=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch{}};
+const snd={on(){tone(900,.06,'square',.07)},off(){tone(420,.07,'square',.09);tone(180,.1,'triangle',.2)},
+  zing(){[587,659,784,880,1175].forEach((f,i)=>tone(f,.4,'triangle',.11,0,i*.07))},
+  whoosh(){tone(200,.35,'sine',.16,900)},boom(){noise(.35,.4);tone(110,.35,'sine',.4,40)},
+  gong(){[98,147,208,277,395].forEach((f,i)=>tone(f,3-i*.4,'sine',.2/(1+i*.4)))}};
+
+/* ---------- words ---------- */
+const say=t=>{$('say').textContent=t};
+const bag={};
+function pick(key,arr){if(!bag[key]?.length)bag[key]=arr.map((_,i)=>i).sort(()=>Math.random()-.5);return arr[bag[key].pop()]}
+const W={
+ tea:[['רגע. התה קודם. התה תמיד קודם.','כבוי. עכשיו התה פושר. תודה רבה.'],['מי מדליק מתגים באמצע תה?','נהר גדול זורם בשקט. גם הקופסה רצתה.']],
+ bao:[['הקרבה גדולה עומדת להתרחש.','כופתה אחת נפלה בקרב. היא הייתה טעימה יותר מהרגע הזה.'],['ארוחת הצהריים שלי יצאה לשליחות.','החכם זורק כופתה. הטיפש מדליק שוב.']],
+ kung:[['שלושים שנה התאמנתי במקדש, בדיוק בשביל זה.','טכניקת האצבע העצלה. נדרשו שלושים שנה.'],['סגנון הפנדה השמנמן! נא להתרחק!','הבטן עשתה את רוב העבודה.']],
+ chi:[['שקט. אני מכבה בכוח המחשבה.','זה נקרא צ׳י. או קפיץ. לא חשוב.'],['להיות אחד עם המתג. להיות אחד עם האפס.','הגעתי להארה. כיביתי גם אותה.']],
+ dragon:[['הדרקון האדיר מתעורר! לרעוד, בבקשה!','אש אין. תקציב אין. ראש קשה יש.'],['אלף שנות זעם, על מקל אחד.','הדרקון מבקש לציין שהוא מקרטון.']],
+ crack:[['פתרון עדין ומידתי.','האם זה היה מוגזם? כן. האם זה כבוי? גם.'],['המצאנו את אבק השריפה בשביל רגעים כאלה.','חגיגה קטנה לכבוד שום דבר.']],
+ stamp:[['הבקשה להדלקה התקבלה ונבחנת ברצינות.','נדחה. אפשר לערער בחלון 4. אין חלון 4.'],['טופס 88, בשלושה עותקים. רגע, חותמת.','הבקשה נדחתה מטעמי לא בא לי.']],
+ lazy:[['המשרד סגור. המענה בכפה בלבד.','הפנדה לא זמין. הפנדה גם לא מצטער.'],['אפילו לקום לא שווה בשביל זה.','מינימום מאמץ, מקסימום קריירה.']],
+ slap:[['עוד אחד? ועוד אחד? יופי. באמת יופי.','מסע של אלף קילומטר מתחיל בלעזוב אותי בשקט.'],['אה, אז זה הערב שתוכנן לנו.','סבלנות היא עץ. אכלתי אותו.']],
+ gong:[['כל הארבעה. נגמרה הדיפלומטיה.','ארבעה מתגים, גונג אחד, אפס הישגים.'],['מביאים את הגונג.','השכנים מוסרים ד״ש.']],
+ self:['כיבוי עצמי? ומה בדיוק התפקיד שלי פה?','יפה. עוד רגע אהיה מובטל.'],
+ idle:['עדיין פה? גם אני. לי לפחות יש קופסה.','מי שלא לוחץ, לא מתאכזב.','שקט מדי. חשוד מאוד.','כבר התחלתי לישון. סתם, אף פעם לא הפסקתי.'],
+ mile:{10:'עשר הדלקות. ההורים בטח גאים.',25:'עשרים וחמש. אפשר היה ללמוד סינית בינתיים.',50:'חמישים. אני כבר חייב לגבות דמי טיפול.',100:'מאה. התלמיד עלה על המורה, וזה לא מחמיא לאף אחד.'}
+};
+const RANKS=[[0,'סקרנות'],[5,'חניך השעמום'],[15,'חגורה אפורה'],[30,'נזיר המתגים'],[60,'מאסטר האפס'],[100,'קיסר הלחינם']];
+
+/* ---------- panda moves ---------- */
+const on=[0,0,0,0];let count=0,busy=false,idleT;
+try{count=+localStorage.getItem('useless-count')||0}catch{}
+function stats(){$('n').textContent=count;$('rank').textContent=RANKS.filter(r=>count>=r[0]).pop()[1]}
+function setOff(i){if(on[i])snd.off();on[i]=0;swEl[i].setAttribute('aria-checked','false');return to({['v'+i]:0},90,'in')}
+const lookAt=i=>({look:(X[i]-400)/200,lookY:.8});
+async function rise(o={}){snd.whoosh();await to({lid:1},260,'back');await to({py:0,...o},430,'back')}
+async function hide(){
+  ['cup','sticks','mallet','bao','dragon','crack','stamp','band','glasses','aura','soot'].forEach(k=>show(k,0));
+  await to({...REST,rot:0,look:0,lookY:0,brow:0,lone:0,air:0},180);
+  if(s.py<200)await to({py:265},300,'in');
+  await to({lid:0},200,'in');tone(120,.12,'triangle',.25);mood='flat';Object.assign(s,HOME);draw();
+}
+/* the panda reaches with the nearer paw */
+const paw=(i,y)=>i<2?{lx:X[i],ly:y}:{rx:X[i],ry:y};
+const poke=async(i,word='טוק')=>{await to({...paw(i,505),...lookAt(i)},260);await Promise.all([to(paw(i,572),90,'in'),setOff(i)]);pop(X[i],505,word)};
+
+const G={
+ async tea(i){
+  await rise({eye:.55});show('cup');await to({lx:402,ly:392,eye:1},420);face('o');tone(700,.5,'sine',.04,1100);await wait(750);
+  face('flat');await to({eye:.55,ly:425,lx:318,...lookAt(i)},300);show('sticks');
+  await to({rx:X[i],ry:440},420);await wait(300);await Promise.all([to({ry:512},110,'in'),setOff(i)]);pop(X[i],500,'טיק');await wait(250);
+  await to({rx:482,ry:440},300);show('sticks',0)},
+ async bao(i){
+  await rise({eye:.2});face('sad');s.cx=482;s.cy=395;const b=(r=0)=>tr('bao',`translate(${s.cx} ${s.cy}) rotate(${r})`);b();show('bao');
+  await to({rx:482,ry:425},200);await wait(850);await to({brow:1,rx:520,ry:350},260);
+  const x0=482,t0=performance.now(),dur=calm?1:620;s.lookY=-.5;snd.whoosh();to({rx:470,ry:440},180);
+  await new Promise(r=>{const f=()=>{const p=Math.min(1,(performance.now()-t0)/dur);s.cx=mix(x0,X[i],p);s.cy=mix(350,555,p)-560*p*(1-p);b(p*540);p<1?setTimeout(f,16):r()};f()});
+  await setOff(i);pop(X[i],490,'פלוץ');puff(X[i],560,['#fff6e3','#f0d9b0']);await to({brow:-.8,...lookAt(i)},200);
+  await wait(500);show('bao',0)},
+ async kung(i){
+  show('band');await rise({eye:0,brow:1});face('o');s.air=1;
+  await to({lx:290,ly:330,rx:510,ry:330},150);snd.zing();
+  await to({py:-150,rot:200},380,'out');await to({py:0,rot:360},340,'in');s.rot=0;s.air=0;Object.assign(s,REST);snd.boom();pop(400,150,'הייא!');await shake();
+  await wait(450);face('flat');await to({eye:.6,brow:0},250);await wait(250);await poke(i,'...טוק')},
+ async chi(i){
+  await rise({eye:1});s.air=1;show('aura',.9);snd.zing();await to({py:-75,lx:365,ly:405,rx:435,ry:405},900);
+  for(let k=0;k<7;k++)await to({['v'+i]:on[i]?(k%2?1:.72):0},75);await wait(450);
+  await to({eye:.35,...lookAt(i)},250);await wait(450);await to({eye:1},120);await wait(200);await setOff(i);pop(X[i],505,'פוף');puff(X[i],540,['#8ff0c6','#1fa37a']);
+  face('smile');await wait(300);await to({py:0},350);show('aura',0)},
+ async dragon(i){
+  await rise({eye:.3});face('smile');s.dx=400;s.dy=480;draw();show('dragon');snd.zing();
+  await to({dx:X[i],dy:330},700,'back');await to({dy:300},350);snd.whoosh();await wait(150);
+  await to({dy:345},120);puff(X[i],420,['#d8d2c8'],3,30);pop(X[i],440,'פףף');tone(160,.3,'sawtooth',.06,70);face('flat');await wait(850);
+  await to({eye:.65,dy:300},260);await Promise.all([to({dy:470},150,'in'),wait(90).then(()=>setOff(i))]);snd.boom();pop(X[i],400,'בונק');puff(X[i],530,['#ffd257','#d3202f']);await shake(6,6);
+  await to({dy:360},250)},
+ async crack(i){
+  await rise({eye:.5});face('smirk');s.dy=0;tr('crack',`translate(${X[i]} 300)`);show('crack');await to(lookAt(i),200);
+  if(!calm)$('crack').animate([{transform:`translate(${X[i]}px,-300px)`},{transform:`translate(${X[i]}px,460px)`}],{duration:450,easing:'ease-in'});
+  tr('crack',`translate(${X[i]} 460)`);await wait(550);s.air=1;await to({lx:305,ly:262,rx:495,ry:262,eye:1},260);
+  for(let k=0;k<6;k++){noise(.12,.35);puff(X[i]+(k%2?18:-18),350+k*34,['#ffd257','#ff7a2f','#fff'],6,60);if(k==5)setOff(i);await wait(130)}
+  show('crack',0);snd.boom();pop(X[i],470,'בום!');show('soot',.55);await shake(10,12);s.air=0;Object.assign(s,REST);face('flat');await to({eye:0,look:0,lookY:0},100);await wait(500);await to({eye:1},90);await to({eye:0},90)},
+ async stamp(i){
+  show('glasses');await rise({eye:.55});await to(lookAt(i),250);await wait(400);await to({look:-.8,lookY:0},300);await wait(300);await to({look:.8},300);await wait(300);
+  face('smirk');const o={y:-260},t0=performance.now(),d=calm?1:260;show('stamp');
+  await new Promise(r=>{const f=()=>{const p=Math.min(1,(performance.now()-t0)/d);tr('stamp',`translate(${X[i]} ${mix(-260,600,p*p)})`);p<1?setTimeout(f,14):r()};f()});
+  setOff(i);snd.boom();pop(X[i],370,'נדחה!');const m=swEl[i].querySelector('.mark');m.style.opacity=1;setTimeout(()=>m.style.opacity=0,5000);await shake(8,10);
+  await wait(350);show('stamp',0);puff(X[i],520,['#fff3d6'],5,40)},
+ async lazy(i){
+  await wait(500);await to({lid:.1,loneX:X[i]},300);await to({lone:.35},450);await wait(500);
+  for(const k of [.5,.36,.5])await to({lone:k},170);await Promise.all([to({lone:.95},160,'in'),setOff(i)]);pop(X[i],490,'פלאפ');await wait(450);await to({lone:0},500)},
+ async slap(L){
+  await rise({eye:.6,brow:.8});face('sad');for(const i of L){await poke(i,'פליק');await to(REST,130)}
+  if(on.some(Boolean))return;await to({eye:.7,look:0,lookY:0},150)},
+ async gong(){
+  await rise({eye:.3,brow:1});show('mallet');snd.whoosh();await to({gongY:205},500,'back');await to({rx:440,ry:400,look:.9,lookY:-.5},350);await wait(300);
+  await to({rx:505,ry:285},120,'in');snd.gong();ring(585,205);setTimeout(()=>ring(585,205),220);pop(400,130,'גוֹנְגגגג');shake(18,10);
+  for(let i=3;i>=0;i--){await wait(150);await setOff(i)}
+  face('o');await to({...REST,eye:0,look:0,lookY:0,brow:-.6},300);await wait(700);await to({gongY:-500},400,'in')}
+};
+const SETS=[['tea','bao'],['kung','chi'],['dragon','crack'],['stamp','lazy']],turn=[0,0,0,0];
+
+async function run(){
+  if(busy)return;busy=true;clearTimeout(idleT);
+  try{
+    await wait(320);
+    while(on.some(Boolean)){
+      const L=[0,1,2,3].filter(i=>on[i]);
+      const key=L.length===4?'gong':L.length>1?'slap':SETS[L[0]][turn[L[0]]++%2];
+      const [a,b]=pick(key,W[key]);say(a);
+      await G[key](L.length>1?L:L[0]);
+      for(const i of L)if(on[i])await setOff(i);
+      const m=Object.keys(W.mile).find(k=>count>=k&&last<k);last=count;
+      say(m?W.mile[m]:b);await wait(1100);await hide();
+    }
+  }finally{busy=false;arm()}
+}
+let last=count;
+function arm(){clearTimeout(idleT);idleT=setTimeout(async()=>{
+  if(busy||document.hidden)return arm();busy=true;
+  try{await to({lid:1},400);await to({py:95,eye:.4},600);say(pick('idle',W.idle));for(const l of [-1,1,0]){await to({look:l},300);await wait(500)}await hide()}
+  finally{busy=false;on.some(Boolean)?run():arm()}},16000)}
+function flip(i){
+  wake();
+  if(on[i]){setOff(i);if(!busy)say(pick('self',W.self));return}
+  on[i]=1;count++;stats();try{localStorage.setItem('useless-count',count)}catch{}
+  swEl[i].setAttribute('aria-checked','true');snd.on();to({['v'+i]:1},110,'out');run();
+}
+swEl.forEach((e,i)=>{e.addEventListener('click',()=>flip(i));e.addEventListener('keydown',ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();flip(i)}})});
+addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&'1234'.includes(e.key))flip(e.key-1)});
+$('all').onclick=()=>{for(let i=0;i<4;i++)if(!on[i])flip(i)};
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);$('mute').textContent=muted?'החזרת צליל':'השתקה'};
+stats();draw();
+/* opening: a suspicious peek, so it is clear who lives here */
+busy=true;(async()=>{try{await wait(400);await to({lid:1},400,'back');await to({py:70,eye:.45},600,'back');await wait(1500);await hide()}finally{busy=false;on.some(Boolean)?run():arm()}})();
+}
+</script>
+</body>
+</html>
